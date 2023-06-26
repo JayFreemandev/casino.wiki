@@ -94,4 +94,7 @@ public static ChipCalculator createChipCalculator(ChipColor chipColor) {
     };
 }
 ```
-다음과 같이 변경도 가능하다. 
+Switch를 사용하면 위와 같이 변경도 가능하다. 
+<hr>
+
+만약 다루는 데이터가 정적이라면 Factory가 아니라 Enum을 사용하는것고 고려해야한다.
