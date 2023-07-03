@@ -26,9 +26,10 @@ Welcome to the Casino wiki!
 - assertThat 대신 assertAll
 - 자주 사용되는 상수들을 글로벌하게 관리하는것은 어떨까?
 
+- [UnmodifiableList은 만능이 아니다. / 방어적 복사](https://ecsimsw.tistory.com/795)
+
 참고할 피드백 극찬 신준혁님
 https://github.com/woowacourse-precourse/java-baseball/pull/234
-
 
 글로벌 상수
 2개일 때는 관리가 어렵지 않지만, Global 상수가 점점 쌓여나가면 어떨까요?
@@ -152,3 +153,6 @@ public Prizes(String[] results, int width)
 리뷰받았던 '특별한 로직' 의 분리를 위한 목적은 보이지가 않는거 같아요.
 오히려 반환될 객체의 특성이 특별할 경우 일때 사용을 하는 것 같은데, 사실 위 코드는 매개변수의 특성을 나타내는
 매소드인 것 같아서 이 상황에 맞지 않아보이구요.
+
+조졸두 레퍼런스
+https://github.com/jojoldu/review/blob/master/OKKY_TDD/README.md
