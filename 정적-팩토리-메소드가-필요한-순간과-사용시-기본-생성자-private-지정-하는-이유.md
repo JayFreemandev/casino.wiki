@@ -31,13 +31,9 @@ public class ChipCalculatorMapFactory {
 
 ### 정적 팩토리 메서드 구현시 생성자를 private로 지정하는 이유
 ```java
-        // 생성자를 public으로 설정한 경우
-        ChipCalculatorMapFactory factory = new ChipCalculatorMapFactory(); // 생성자 호출
-        ChipCalculator calculator = factory.createChipCalculator(ChipColor.RED); // 팩토리 메소드 호출
+ChipCalculatorMapFactory factory = new ChipCalculatorMapFactory(); // new로 생성자 만들어서 호출 
+ChipCalculator calculator = factory.createChipCalculator(ChipColor.RED); 
 ```
 생성자를 public으로 설정한 경우 외부에서 직접적으로 ChipCalculatorMapFactory의 인스턴스를 생성할 수 있게된다. 하지만 이런 방법은 정적 팩토리 메소드를 사용하는 의도와 달라지게 된다. 정적 팩토리 메소드 클래스의 목적은 객체의 생성을 제어하는 것인데 외부에서 직접 객체를 생성할 수 있으므로, 팩토리 메소드를 우회하는 상황이 일어난다.
 
 팩토리 메소드를 통해 객체를 생성하지 않고 생성자를 직접 호출하면, 동일한 객체를 유지하는 것이 보장되지 않는다. ChipCalculatorMapFactory 클래스는 calculatorMap을 사용하여 이미 생성한 ChipCalculator 객체를 재활용하는 방식으로 동작하는데 외부에서 생성자를 직접 호출하면 ChipCalculatorMapFactory의 인스턴스가 별도로 생성되므로 calculatorMap이 공유되지 않게 됩니다. -> 객체의 일관성이 깨짐
-
-
-
