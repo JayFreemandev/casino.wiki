@@ -5,7 +5,7 @@ Welcome to the Casino wiki!
 - 변경에 취약하고 객체의 책임을 분리해야하는 상황
 - 반복되는 if문을 처리하는 다양한 방법
 - 객체 지향에서 getter과 setter를 지향하는 이유
-- 도메인별 패키지 관리
+- 보다 효율적이고 보기좋은 패키지 구조에 대한 고민
 - 정적 팩토리 메소드가 필요한 순간과 사용시 기본 생성자 private 이유
 #### 입출금
 - 좋은 테스트 코드는 무엇일까([좋은 테스트를 갖췄는지의 여부를 어떻게 알 수 있는가?](https://currenjin.github.io/wiki/TDD/#%EC%A2%8B%EC%9D%80-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EA%B0%96%EC%B7%84%EB%8A%94%EC%A7%80%EC%9D%98-%EC%97%AC%EB%B6%80%EB%A5%BC-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%95%8C-%EC%88%98-%EC%9E%88%EB%8A%94%EA%B0%80)
