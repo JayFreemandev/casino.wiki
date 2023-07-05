@@ -31,12 +31,10 @@ After 방식은 객체의 은폐성을 높여 객체 내부의 데이터를 외�
 DTO 객체는 주로 데이터 전송을 위한 용도로 사용되므로 데이터의 은폐성과 불변성을 강조하는 것보다는 간편한 데이터 접근을 위해 추가적인 로직 없이 getter와 setter 메서드를 사용하는 것이 효율적이기 때문이다. 최범균의 DDD에서도 도메인 모델의 엔티티나 밸류에 공개 set 메서드만 넣지 않아도 일관성이 깨질 가능성이 줄어든다라는 내용이 있다.
 
 ```java
-PlayerDTO playerDTO = new PlayerDTO("John Doe", 1000);
-// 플레이어의 이름과 칩 수 설정을 위해 setter 메서드 사용
-playerDTO.setPlayerName("Jane Smith");
-playerDTO.setPlayerChips(5000);
+PlayerDTO playerDTO = new PlayerDTO("JAY", CHIP.RED);
+playerDTO.setPlayerName("JOY");
+playerDTO.setPlayerChips(CHIP.RED);
 
-// 플레이어의 이름과 칩 수 가져오기 위해 getter 메서드 사용
 String playerName = playerDTO.getPlayerName();
 int playerChips = playerDTO.getPlayerChips();
 ```
