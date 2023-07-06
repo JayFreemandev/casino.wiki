@@ -16,8 +16,7 @@ Welcome to the Casino wiki!
 - 적절한 테스트 코드의 커버리지 수치는 어떻게 정할까
 - 같은 클래스내 생성자가 두개 이상인 경우 생성자 체인 기법
 - 생성자에서 모든 필드를 초기화 해야할까?
-- Stream 사용시 findFirst와 findAny를 사용(stateful 순서와 병렬 처리)
-- Stream 처리시 메서드 체이닝의 개수와 가독성
+- Stream 으로 리팩토링하며 고려해야할 상황 findFirst와 findAny를 사용(stateful 순서와 병렬 처리, 메서드 체이닝의 개수와 가독성)
 - equals와 hashCode를 재정의 하는 이유
 #### 고객관리
 - NPE를 방지하기 위한 optional 상황
