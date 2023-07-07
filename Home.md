@@ -16,7 +16,6 @@ Welcome to the Casino wiki!
 * [지기 쉬운 테스트](https://currenjin.github.io/wiki/TDD/#%EC%A7%80%EA%B8%B0-%EC%89%AC%EC%9A%B4-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - 적절한 테스트 코드의 커버리지 수치는 어떻게 정할까
 - 같은 클래스내 생성자가 두개 이상인 경우 생성자 체인 기법
-- 생성자에서 모든 필드를 초기화 해야할까?
 - Stream 으로 리팩토링하며 고려해야할 상황
 - equals와 hashCode를 재정의 하는 이유
 #### 에이전트 고객관리
