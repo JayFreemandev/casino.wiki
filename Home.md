@@ -22,10 +22,11 @@ Welcome to the Casino wiki!
 #### 에이전트 고객관리
 - NPE를 방지하기 위한 optional 상황
 - 불변 객체 사용과 일급 컬렉션을 사용하는 이유는 무엇일까
-- static을 사용하여 utlity를 만드는건 나쁘게 봐야할까(아이템4, 인스턴스화 막아라)
+- static을 사용하여 utlity를 만드는건 나쁘게 봐야할까
 - assertThat 대신 assertAll
 - 자주 사용되는 상수들을 글로벌하게 관리하는것은 어떨까?
 - [UnmodifiableList은 만능이 아니다. / 방어적 복사](https://ecsimsw.tistory.com/795)
+- 이상적인 예외 처리에 대한 고민
 
 참고할 피드백 극찬 신준혁님
 https://github.com/woowacourse-precourse/java-baseball/pull/234
