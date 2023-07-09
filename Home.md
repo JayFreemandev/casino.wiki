@@ -9,11 +9,6 @@ Welcome to the Casino wiki!
 - 정적 팩토리 메소드가 필요한 순간과 사용시 기본 생성자 private 이유
 #### 콤푸 입출금
 - 좋은 테스트 코드는 무엇일까
-* [좋은 테스트를 갖췄는지의 여부를 어떻게 알 수 있는가?](https://currenjin.github.io/wiki/TDD/#%EC%A2%8B%EC%9D%80-%ED%85%8C%EC%8A%A4%ED%8A%B8%EB%A5%BC-%EA%B0%96%EC%B7%84%EB%8A%94%EC%A7%80%EC%9D%98-%EC%97%AC%EB%B6%80%EB%A5%BC-%EC%96%B4%EB%96%BB%EA%B2%8C-%EC%95%8C-%EC%88%98-%EC%9E%88%EB%8A%94%EA%B0%80)
-* [긴 셋업 코드](https://currenjin.github.io/wiki/TDD/#%EA%B8%B4-%EC%85%8B%EC%97%85-%EC%BD%94%EB%93%9C)
-* [셋업 중복](https://currenjin.github.io/wiki/TDD/#%EC%85%8B%EC%97%85-%EC%A4%91%EB%B3%B5)
-* [실행 시간이 오래 걸리는 테스트](https://currenjin.github.io/wiki/TDD/#%EC%8B%A4%ED%96%89-%EC%8B%9C%EA%B0%84%EC%9D%B4-%EC%98%A4%EB%9E%98-%EA%B1%B8%EB%A6%AC%EB%8A%94-%ED%85%8C%EC%8A%A4%ED%8A%B8)
-* [지기 쉬운 테스트](https://currenjin.github.io/wiki/TDD/#%EC%A7%80%EA%B8%B0-%EC%89%AC%EC%9A%B4-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 - 적절한 테스트 코드의 커버리지 수치는 어떻게 정할까
 - 같은 클래스내 생성자가 두개 이상인 경우 생성자 체인 기법
 - Stream 으로 리팩토링하며 고려해야할 상황
@@ -22,7 +17,6 @@ Welcome to the Casino wiki!
 - NPE를 방지하기 위한 optional 상황
 - 불변 객체 사용과 일급 컬렉션을 사용하는 이유는 무엇일까
 - static을 사용하여 utlity를 만드는건 나쁘게 봐야할까
-- assertThat 대신 assertAll
 - 자주 사용되는 상수들을 글로벌하게 관리하는것은 어떨까?
 - [UnmodifiableList은 만능이 아니다. / 방어적 복사](https://ecsimsw.tistory.com/795)
 - 이상적인 예외 처리에 대한 고민
@@ -44,26 +38,6 @@ Global 상수를 아예 안 쓸 수는 없지만,
 
 CUSTOM_SEPARATOR_REGEX_PATTERN 는 상관없지만,  
 DEFAULT_SEPARATOR 눈 DefaultSplitter 로 옮기면 어떨까 제안을 해봅니다.  
-<hr>
-
-
-**테스트 코드 검증**  
-두개 이상의 검증이 존재하는 상황에서  
-첫 번째 검증assertThat(result).hasSize(1) 부분에서 만약 실패하게 된다면  
-두 번째 검증assertThat(result).contains(winner)은 성공인지 실패인지 모른 상태로 테스트가 종료됩니다.  
-
-이 문제를 해결하기 위해 junit의 assertAll, SoftAssertions.assertSoftly 두 가지 메서드가 있는데요  
-두 개의 차이점도 공부해 보시고 직접 사용해 보면 좋을 것 같네요 👍  
-
-진행하면서 private 메소드 테스트로 인해 몇가지 어려움이 있었습니다ㅜ  
-
-테스트에 익숙치 않으신 분들이 자주 하시는 실수이군요.  
-참고로 저도 처음에 테스트를 알게 되었을 때 거의 똑같은 질문을 했었습니다. 😆
-
-제가 드릴 수 있는 조언은, 만약 private 을 테스트하고 싶을 만큼 private 에 로직이 많다면,  
-그건 private 함수가 지나치게 많은 역할 혹은 책임을 수행하고 있을 가능성이 크다는 것입니다.  
-
-그럴 경우 저는 private 함수의 역할을 할 수 있는 로직을 아예 별도의 객체로 분리해보시도록 조언을 드리는 편입니다.  
 <hr>
 
 getCarCount 메소드에서 리턴을 return super.positiveNumber; 이 더 좋은 코드일까요?  
