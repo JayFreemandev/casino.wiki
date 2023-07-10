@@ -20,7 +20,7 @@ Welcome to the Casino wiki!
 - 불변 객체 사용과 일급 컬렉션을 사용하는 이유는 무엇일까
 - static을 사용하여 utlity를 만드는건 나쁘게 봐야할까
 - 자주 사용되는 상수들을 글로벌하게 관리하는것은 어떨까?
-- [UnmodifiableList은 만능이 아니다. / 방어적 복사](https://ecsimsw.tistory.com/795)
+- 방어적 복사시 UnmodifiableList가 불변을 보장해주지는 않았다
 - 이상적인 예외 처리에 대한 고민
 
 참고할 피드백 극찬 신준혁님
