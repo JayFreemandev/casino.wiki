@@ -24,22 +24,6 @@ Welcome to the Casino wiki!
 참고할 피드백 극찬 신준혁님
 https://github.com/woowacourse-precourse/java-baseball/pull/234
 <hr>
-
-**글로벌 상수**   
-2개일 때는 관리가 어렵지 않지만, Global 상수가 점점 쌓여나가면 어떨까요?  
-가령 상수가 전역적으로 1000개가 넘어가면 어디서 무얼 찾아봐야할지, 헷갈리는 경우가 생기지 않을까요?  
-
-저는 만약 특정 클래스에서만 사용되는 상수라면,  
-해당 클래스의 private final static 상수로 만드는 편입니다.  
-
-Global 상수를 아예 안 쓸 수는 없지만,  
-만약 Global 로 만들지 않고, private local 로 만들 수 있다면,  
-글로벌 상수를 줄이는 편이 팀원들 서로의 업무량을 줄일 수 있다고 생각하기 때문입니다.  
-
-CUSTOM_SEPARATOR_REGEX_PATTERN 는 상관없지만,  
-DEFAULT_SEPARATOR 눈 DefaultSplitter 로 옮기면 어떨까 제안을 해봅니다.  
-<hr>
-
 getCarCount 메소드에서 리턴을 return super.positiveNumber; 이 더 좋은 코드일까요?  
 
 저는 웅래님처럼 상속을 하게 되는 방식을 매우우우우 싫어합니다.  
