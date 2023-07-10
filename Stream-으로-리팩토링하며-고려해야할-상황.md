@@ -128,3 +128,272 @@ BankStatementProcessor 클래스에 보면 findFirstTransactionByCategory랑 fin
 findFirstTransactionByCategory는  주어진 카테고리와 일치하는 첫 번째 트랜잭션을 찾습니다. 순서가 중요하고 첫 번째 요소를 찾는 상황에서 사용되고 findAnyTransactionAboveAmount는 주어진 금액보다 높은 임의의 트랜잭션을 찾습니다. 병렬 처리를 통해 성능을 향상시키기 위해 parallelStream()을 사용하여 병렬 처리 스트림으로 반환, 순서에 의존하지 않는 작업에 사용
 
 findAny, findFirst 의 경우 아무것도 반환하지 않을 수 있다. 즉, null을 반환하게 되는데 이는 에러를 쉽게 일으키는 요인 중 하나다. 에러 방지를 위해 optional을 필수적으로 사용해야되는 특징을 가지고있다. 실무에서 사용하려면 스트림의 다양한 기능들을 숙지할 필요가 있다고 느꼈다.
+
+스트림 사용 시 주의할 점
+스트림 사용 시 주의할 7가지를 정리했다.
+
+ 
+
+1. 재사용 스트림 문제
+스트림은 오직 한번만 사용할 수 있다.
+
+아래 코드는 IllegalStateException :: stream has already been operated upon or closed 예외를 만든다.
+
+public static void main(String[] args) {
+    IntStream intStream = IntStream.range(1, 2);
+    intStream.forEach(System.out::println);
+
+    // stream has already been operated upon or closed
+    intStream.forEach(System.out::println);
+}
+ 
+2. range()는 열린 범위
+IntStream 또는 LongStream의 range를 자주 사용한다. 이때 range의 범위는 열린 범위이다.
+
+범위를 닫힌 범위로, 표현을 명확하게 하고자 한다면 rangeClosed()를 사용하자.
+
+public static void main(String[] args) {
+    IntStream.range(1, 2).forEach(System.out::println); // 1
+
+    IntStream.rangeClosed(1, 2).forEach(System.out::println); // 1 2
+}
+ 
+3. Stream.foreach는 loop가 아니다.
+Stream의 foreach는 loop가 아니다. 
+
+for (int i = 0; i < 100_000_000; i++) {
+  if (i > 5) {
+    break;
+  }
+  System.out.println(i);
+}
+위와 같이 1~5까지 출력하는 loop를 스트림에서 아래처럼 구현했다고 하자.
+
+public static void foo() {
+    IntStream.range(1, 100_000_001).forEach(i -> {
+        if (i > 5) {
+            return;
+        }
+        System.out.println(i);
+    });
+}
+위와 같이 Stream.foreach를 사용해도 똑같이 1~5을 출력하지만, 실은 아래 Stream.foreach를 사용한 식은 51부터 100_000_000까지의 반복이 수행되고 있다.
+
+public static void foo() {
+    IntStream.range(1, 10)
+            .filter(i -> {
+               System.out.println(i);
+                return i < 5;
+            } )
+            .forEach(System.out::println);
+}
+이 함수의 출력 결과는 다음과 같다.
+
+1
+1
+2
+2
+3
+3
+4
+4
+5
+6
+7
+8
+9
+ 
+
+4. 올바른 Limit의 위치
+Limit로 연산의 전달 개수를 제한 할 수 있다.
+
+limit() 메소드는 이전 스트림으로부터 전달된 요소들 중, 지정한 개수만큼의 요소만으로 이루어진 새로운 스트림을 반환한다.
+
+ 
+
+이때 limit의 위치에 따라 이후 연산에 처리되는 요소의 개수가 다르니 아래 예제들의 출력 결과를 보면서 이해한다.
+
+public static void usingLimit() {
+    IntStream.range(1, 15)
+            .filter(i->{
+                System.out.println(i);
+                return i<5;
+            })
+            .limit(5)
+            .forEach(System.out::println);
+}
+1
+1
+2
+2
+3
+3
+4
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+public static void usingLimit() {
+    IntStream.range(1, 15)
+            .filter(i->{
+                System.out.println(i);
+                return i>5;
+            })
+            .limit(5)
+            .forEach(System.out::println);
+    }
+1
+2
+3
+4
+5
+6
+6
+7
+7
+8
+8
+9
+9
+10
+10
+public static void usingLimit() {
+    IntStream.range(1, 15)
+            .limit(5)
+            .filter(i->{
+                System.out.println(i);
+                return i>5;
+            })
+            .forEach(System.out::println);
+    }
+}
+1
+2
+3
+4
+5
+ 
+
+5. 최종 연산으로 조건 검사
+findAny()와 findFirst()는 해당 스트림의 첫 번째 요소를 참조하는 Optional 객체를 반환한다.
+
+public static void main(String[] args) {
+    int firstOdd = Stream.of(2,4,6,3,7)
+            .filter(i -> i % 2 != 0)
+            .findAny()
+            .orElseThrow(IllegalArgumentException::new);
+
+    System.out.println(firstOdd); // 3
+} 
+앞선 foreach문을 생각하면 위 연산은 2,4,6,3,7 모두를 순회할 것 같지만, findAny() / findFirst()를 사용하면 요소가 하나라도 발견이 된다면 이후 연산은 처리하지 않는다.
+
+ 
+
+(다른 조건 검사 메소드도 마찬가지다. allMatch(), anyMatch(), noneMatch(), findFirst(), findAny() 모두 조건에 맞지 않는 요소가 존재할 시 이후 요소의 연산을 처리하지 않는다.)
+
+public static void main(String[] args) {
+    int firstOdd = Stream.of(2,4,6,3,7)
+            .filter(i ->{
+                System.out.println(i);
+                return i% 2 != 0;
+            })
+            .findAny()
+            .orElseThrow(IllegalArgumentException::new);
+}
+2
+4
+6
+3
+이를 잘 이용하면 앞선 Stream.foreach문과 같은 의도하지 않은 전체 요소 탐색을 막을 수 있다.
+
+public static void foo(String[] args) {
+    IntStream.range(1,15)
+            .filter(i -> {
+                System.out.println(i);
+                return i >= 5;
+            })
+            .findAny();
+}
+1
+2
+3
+4
+5
+ 
+
+6. 병렬 처리 
+스트림으로 데이터를 다룰 때의 장점 중 하나가 병렬 처리가 가능하다는 것이다. 
+
+ 
+
+parallel()을 호출하는 것으로 스트림 연산을 병렬로 처리할 수 있고, 반대로 sequential()을 호출하여 병렬로 처리하지 않도록 만들 수 있다.
+
+(스트림의 기본 연산은 병렬 처리가 아니므로 sequential은 parallel을 호출한 것을 취소할 때만 사용하면 된다.)
+
+public static void foo(String[] args) {
+    int firstFirst = IntStream.of(2,2,4,6,8,8,2,2,3,7,8).parallel()
+            .filter(i -> i%2 != 0)
+            .findFirst()
+            .getAsInt();
+
+    int findAny = IntStream.of(2,2,4,6,8,8,2,2,3,7,8).parallel()
+            .filter(i -> i%2 != 0)
+            .findAny()
+            .getAsInt();
+
+    System.out.println(firstFirst + " " + findAny);
+}
+출력은 3,3 또는 3,7이 된다.
+
+ 
+
+Stream.findAny() :: The behavior of this operation is explicitly nondeterministic; it is free to select any element in the stream. This is to allow for maximal performance in parallel operations; the cost is that multiple invocations on the same source may not return the same result. (If a stable result is desired, use findFirst() instead.)
+
+ 
+
+while Stream.findFirst() will return an Optional<T> describing strictly the first element of the stream. 
+
+ 
+
+엄격히 순서를 지키는 findFirst와 달리, findAny는 실행에 따라 다른 값을 반환할 수 있다. 이는 병렬 스트림에서의 성능을 위함이다.
+
+ 
+
+7. iterate와 generate
+iterate와 generate은 람다식을 매개 변수로 받아서, 이 식에 의해 계산되는 값을 요소로 무한 스트림을 만든다.
+
+public static void foo(String[] args) {
+    Stream.iterate(1, i-> i+=1)
+            .limit(5)
+            .forEach(System.out::println);
+
+    Stream.generate(()-> 1)
+            .limit(5)
+            .forEach(System.out::println);
+
+    Stream.generate(Math::random)
+            .limit(5)
+            .forEach(System.out::println);
+}
+generate와 달리 iterate는 이전 씨드로 지정된 값을 시작하여 이전 결과를 이용하는 람다식을 거쳐 요소를 만들어 낸다.
+
+ 
+
+이때 이 둘에 의해 생성된 스트림은 IntStream, LongStream, DoubleStream과 같은 기본형 스트림 타입의 참조 변수로 다룰 수 없고, 그럴 필요가 있다면 map처리를 해야한다.
+
+public static void foo(String[] args) {
+//        IntStream intStream = Stream.iterate(1, i-> i+=1)
+//                .limit(5);
+
+    IntStream intStream = Stream.iterate(1, i-> i+=1)
+            .limit(5)
+            .mapToInt(Integer::valueOf);
+}
+ 
