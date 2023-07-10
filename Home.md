@@ -23,6 +23,3 @@ Welcome to the Casino wiki!
 
 참고할 피드백 극찬 신준혁님
 https://github.com/woowacourse-precourse/java-baseball/pull/234
-
-조졸두 레퍼런스
-https://github.com/jojoldu/review/blob/master/OKKY_TDD/README.md
