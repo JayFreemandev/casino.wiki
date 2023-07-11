@@ -257,3 +257,58 @@ Optional을 사용하면 계산의 결과가 null임을 쉽게 알리거나 그�
  
 
 앞으로는 계산의 결과가 '없음'을 null로 리턴하는 것이 아닌 Optional로 감싸는 것은 어떤지 고민하고 선택의 근거를 잡을 생각이다.
+
+
+NPE 방지를 위해 사용중인 TextFile 클래스에 Optional을 적용했다.
+```JAVA
+public class TextFile {
+
+    private final Map<String, String> attributes;
+    private final List<String> lines;
+
+    public TextFile(File file) throws IOException {
+        attributes = new HashMap<>();
+        attributes.put("path", file.getPath());
+        lines = Files.lines(file.toPath()).collect(Collectors.toList());
+    }
+
+    public Map<String, String> getAttributes() {
+        return attributes;
+    }
+
+    public void addLineSuffix(final String prefix, final String attributeName) {
+        for (String line : lines) {
+            if (line.startsWith(prefix)) {
+                attributes.put(attributeName, line.substring(prefix.length()));
+                break;
+            }
+        }
+    }
+
+    public int addLines(int start, Predicate<String> isEnd, String attributeName) {
+        final StringBuilder accumulator = new StringBuilder();
+        int lineNumber;
+        for (lineNumber = start; lineNumber < lines.size(); lineNumber++) {
+            final String line = lines.get(lineNumber);
+            if (isEnd.test(line)) {
+                break;
+            }
+            accumulator.append(line).append("\n");
+        }
+        attributes.put(attributeName, accumulator.toString().trim());
+        return lineNumber;
+    }
+}
+```
+NPE 발생 가능한 포인트는 많이 존재한다. 
+
+1. File 매개 변수 자체가 없을 가능성  
+```java
+attributes.put("path", Optional.ofNullable(file).map(File::getPath).orElse(null));
+```
+2. File이 null인 경우 lines 에서 NPE  
+```java
+lines = Optional.ofNullable(file).map(this::readLinesFromFile).orElse(Collections.emptyList());
+```
+
+
