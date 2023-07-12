@@ -22,6 +22,3 @@ Welcome to the Casino wiki!
 - 자주 사용되는 상수들을 글로벌하게 관리하는것은 어떨까?
 - 방어적 복사시 UnmodifiableList가 불변을 보장해주지는 않았다
 - 이상적인 예외 처리에 대한 고민
-
-참고할 피드백 극찬 신준혁님
-https://github.com/woowacourse-precourse/java-baseball/pull/234
