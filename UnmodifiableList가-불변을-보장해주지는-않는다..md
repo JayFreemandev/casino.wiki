@@ -19,8 +19,7 @@ originalList.add("Orange"); // 원본 리스트에 새로운 요소 추가
 
 System.out.println(unmodifiableList);
 ```
-첫 출력은 APPLE, BANANA지만 originalList의 추가를 하는 경우 그대로 수정이되서 두번째 출력에는 Orange까지 나온다.  
-unmodifiableList로 생성한 객체의 수정은 UnsupportedOperationException로 막지만 원본이 바뀌면 불변성을 보장하지 않게 된다.  
+첫 번째 출력은 "Apple, Banana"로 나타나지만, 원본 리스트에 "Orange"이 추가된 후에는 두 번째 출력에서 "Apple, Banana, Orange"가 출력됩니다. unmodifiableList로 생성한 객체의 수정은 UnsupportedOperationException로 막지만 원본이 바뀌면 불변성을 보장하지 않게 된다.  
 
 여기서 간단한 해결 방법은 방어적 복사를 이용하여 변경을 방지하는법이다.
 
@@ -31,9 +30,7 @@ public List<String> getIngredients() {
     return Collections.unmodifiableList(copy);
 }
 ```
-ArrayList 생성자에 원본 컬렉션 ingredients를 전달하여 복사본을 생성하고 복사된 컬렉션을 반환하면 원본 컬렉션을 수정할 수 없다.  
-방어적 복사를 사용함으로써 원본 컬렉션의 불변성을 보장할 수 있게되고 사용하는 클라이언트 입장에서는  복사된 컬렉션을 자유롭게 사용하고 수정할 수 있어도 원본 컬렉션에는 영향을 주지 않아서 안정성있게 사용이 가능하다.
-
+위 코드에서는 ArrayList의 생성자를 사용하여 ingredients의 복사본을 생성하고, 복사된 리스트를Collections.unmodifiableList로 래핑하여 반환했다. 이렇게 함으로써 원본 리스트의 수정이 UnmodifiableList에 영향을 주지 않으며, UnmodifiableList는 불변성을 보장할 수 있게 된다.
 
 ```java
 List<String> ingredients = new ArrayList<>();
