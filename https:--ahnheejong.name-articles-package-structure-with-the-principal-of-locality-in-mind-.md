@@ -1,1 +1,0 @@
-https://ahnheejong.name/articles/package-structure-with-the-principal-of-locality-in-mind/
