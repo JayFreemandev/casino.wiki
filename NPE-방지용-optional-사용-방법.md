@@ -223,5 +223,6 @@ Optional value가 null인 경우 :: isPresent(), ifPresent(), ifPresentOrElse() 
 isPresent()는 값이 존재하는지 boolean 값을 반환하고, ifPresent(Consumer<T> action)은 null이 아닐 경우에만 action을 실행한다.   
 ifPresentOrElse(Consumer action, Runnable emptyAction)는 value가 null인 경우 처리할 로직과 null이 아닌 경우 처리할 로직을 모두 넘길 수 있다.
 
-reference 
-http://homoefficio.github.io/2019/10/03/Java-Optional-%EB%B0%94%EB%A5%B4%EA%B2%8C-%EC%93%B0%EA%B8%B0/
+reference   
+http://homoefficio.github.io/2019/10/03/Java-Optional-%EB%B0%94%EB%A5%B4%EA%B2%8C-%EC%93%B0%EA%B8%B0/  
+https://mangkyu.tistory.com/70  
